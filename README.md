@@ -39,8 +39,8 @@ AI-todo-organizer/
 1. Clone the repository:
 
    ```bash
-   git clone YOUR_GITHUB_REPOSITORY_URL
-   cd AI-todo-organizer
+   git clone https://github.com/Rohama789-blip/AI-ToDo-Organizer.git
+   cd AI-ToDo-Organizer
    ```
 
 2. Create and activate a virtual environment:
