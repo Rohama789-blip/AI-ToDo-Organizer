@@ -1,6 +1,10 @@
 # ✦ TaskFlow AI — Intelligent To-Do Organizer
 
-**TaskFlow AI** is a personal AI task-planning assistant that transforms natural-language notes into an organized, prioritized to-do list with deadlines.
+**TaskFlow AI** is an AI-powered task-planning assistant that turns natural-language notes into a structured, prioritized action plan with deadlines.
+
+<**Live Demo:** [Open TaskFlow AI](https://taskflow-r695dvq6y-rohamakulsoom789-7163.vercel.app)>
+
+**API Documentation:** [Explore the FastAPI docs](https://taskflow-r695dvq6y-rohamakulsoom789-7163.vercel.app/docs)
 
 Built with **FastAPI, LangGraph, Groq, HTML, CSS, and JavaScript**.
 
@@ -88,12 +92,14 @@ AI-ToDo-Organizer/
 
 6. Open `public/index.html` with a local static server, or visit `http://127.0.0.1:8000/docs` to test the API.
 
-## ☁️ Deploy on Vercel
+## ☁️ Deployment
 
-1. Import this GitHub repository into Vercel.
-2. Keep the project root directory as `./`.
-3. Add the environment variables below for Production, Preview, and Development.
-4. Deploy the project.
+TaskFlow AI is deployed on **Vercel**.
+
+- **Live application:** https://taskflow-r695dvq6y-rohamakulsoom789-7163.vercel.app
+- **API documentation:** https://taskflow-r695dvq6y-rohamakulsoom789-7163.vercel.app/docs
+
+Configure these environment variables in the Vercel project settings for the environments you use:
 
 | Variable | Value |
 |---|---|
