@@ -1,40 +1,57 @@
-# 🤖 AI To-Do List Organizer
+# ✦ TaskFlow AI — Intelligent To-Do Organizer
 
-An AI-powered task management application built with **Python, FastAPI, LangGraph, and Groq AI**. It organizes tasks, assigns priorities, and identifies deadlines from natural language input.
+**TaskFlow AI** is a personal AI task-planning assistant that transforms natural-language notes into an organized, prioritized to-do list with deadlines.
 
-## ✨ Features
+Built with **FastAPI, LangGraph, Groq, HTML, CSS, and JavaScript**.
 
-- 📝 Extract tasks from natural language
-- 🎯 Automatically prioritize tasks
-- 📅 Identify task deadlines
-- ⚡ AI-powered task organization
-- 🖥️ Modern, responsive web interface
-- ✅ Mark tasks as completed
+## ✨ What it does
 
-## 🛠️ Tech Stack
+- Extracts actionable tasks from natural-language input.
+- Identifies deadlines mentioned in your notes.
+- Assigns High, Medium, or Low priority using an AI workflow.
+- Sorts tasks so the most urgent work is easier to see.
+- Provides a responsive dashboard with task statistics.
+- Lets you mark tasks as complete during your session.
 
-- **Frontend:** HTML, CSS, JavaScript
-- **Backend:** Python, FastAPI
-- **AI Workflow:** LangGraph
-- **LLM:** Groq API
-- **Environment Management:** Python Virtual Environment
+## 🧠 Agent workflow
 
-## 📁 Project Structure
+1. **Task extraction** — LangGraph runs an LLM step to identify tasks and deadlines.
+2. **Priority assignment** — a second LLM step classifies each task.
+3. **Result formatting** — the workflow sorts and formats the action plan.
+
+## 🛠️ Tech stack
+
+| Layer | Technology |
+|---|---|
+| Frontend | HTML5, CSS3, JavaScript |
+| API | FastAPI |
+| Agent workflow | LangGraph |
+| LLM provider | Groq |
+| Model | `openai/gpt-oss-20b` (configurable) |
+| Deployment | Vercel |
+
+## 📁 Project structure
 
 ```text
-AI-todo-organizer/
+AI-ToDo-Organizer/
+├── api/
+│   └── index.py
+├── public/
+│   ├── index.html
+│   ├── style.css
+│   └── script.js
 ├── frontend/
 │   ├── index.html
 │   ├── style.css
 │   └── script.js
-├── main.py
 ├── graph.py
+├── main.py
 ├── requirements.txt
-├── .env.example
-└── .gitignore
+├── vercel.json
+└── .env.example
 ```
 
-## ⚙️ Installation
+## 🚀 Run locally
 
 1. Clone the repository:
 
@@ -45,14 +62,9 @@ AI-todo-organizer/
 
 2. Create and activate a virtual environment:
 
-   ```bash
-   python -m venv venv
-   ```
-
-   Windows:
-
    ```powershell
-   venv\Scripts\activate
+   python -m venv venv
+   .\venv\Scripts\Activate.ps1
    ```
 
 3. Install dependencies:
@@ -61,54 +73,41 @@ AI-todo-organizer/
    pip install -r requirements.txt
    ```
 
-4. Create a `.env` file in the project root and add your Groq API key:
+4. Create a `.env` file in the project root:
 
    ```env
    GROQ_API_KEY=your_groq_api_key
+   GROQ_MODEL=openai/gpt-oss-20b
    ```
 
-5. Start the backend:
+5. Start the API:
 
    ```bash
-   python -m uvicorn main:app --reload
+   uvicorn main:app --reload
    ```
 
-6. Open the API documentation:
+6. Open `public/index.html` with a local static server, or visit `http://127.0.0.1:8000/docs` to test the API.
 
-   `http://127.0.0.1:8000/docs`
+## ☁️ Deploy on Vercel
 
-7. Open `frontend/index.html` using the VS Code Live Server extension to use the web interface.
+1. Import this GitHub repository into Vercel.
+2. Keep the project root directory as `./`.
+3. Add the environment variables below for Production, Preview, and Development.
+4. Deploy the project.
 
-## 🚀 Usage
-
-1. Enter your tasks in natural language.
-2. Click **Organize with AI**.
-3. View extracted tasks, priorities, and deadlines.
-4. Mark tasks as completed when finished.
-
-### Example Input
-
-```text
-Complete my AI assignment by tomorrow,
-buy groceries today, and prepare for my
-Data Science exam next week.
-```
-
-## 🔐 Environment Variables
-
-| Variable | Description |
+| Variable | Value |
 |---|---|
-| `GROQ_API_KEY` | API key used to access Groq AI |
+| `GROQ_API_KEY` | Your Groq API key |
+| `GROQ_MODEL` | `openai/gpt-oss-20b` |
 
-**Security:** Never upload your `.env` file or expose your API key publicly.
+The frontend sends requests to the same-origin `/api/organize` endpoint. Keep API keys in Vercel Environment Variables; never commit `.env` or expose secrets in browser JavaScript.
 
-## 📌 Future Improvements
+## 🔐 Security
 
-- Save tasks in a database
-- Add user authentication
-- Send deadline reminders
-- Allow editing and deleting tasks
-- Deploy the application online
+- Never commit real API keys or `.env` files.
+- Use Vercel's encrypted environment variables for production.
+- Do not put provider credentials in frontend code.
 
+---
 
-*Built with Python and AI to make task management smarter and easier.*
+**TaskFlow AI — Clear your mind. Prioritize your work. Make progress.**
