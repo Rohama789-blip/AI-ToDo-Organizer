@@ -1,5 +1,5 @@
 
-const API_URL = "http://127.0.0.1:8000/organize";
+const API_URL = "/api/organize";
 
 const form = document.getElementById("taskForm");
 const input = document.getElementById("taskInput");
